@@ -1,98 +1,355 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { EditorialFonts, EditorialPalette } from '../constants/editorialTheme';
 
 export default function HomeScreen() {
+  const router = useRouter();
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.container}>
+          <View style={styles.mainContent}>
+            <View style={styles.headerBlock}>
+              <View style={styles.eyebrowRow}>
+                <View style={styles.eyebrowDot} />
+                <Text style={styles.eyebrowText}>MODUL 06 · NOTIFIKASI</Text>
+              </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+              <Text style={styles.title}>Notification Center</Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+              <Text style={styles.description}>
+                Selamat datang! Pilih fitur notifikasi yang ingin kamu coba.
+              </Text>
+            </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+            <View style={styles.divider} />
+
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionLabel}>PILIH MODUL</Text>
+              <Text style={styles.sectionCount}>02 FITUR</Text>
+            </View>
+
+            <View style={styles.moduleList}>
+              <TouchableOpacity
+                style={styles.moduleItem}
+                activeOpacity={0.78}
+                onPress={() => router.push('/local')}
+              >
+                <View style={styles.moduleTopRow}>
+                  <View style={[styles.iconBadge, styles.iconBadgeForest]}>
+                    <Feather name="bell" size={18} color={EditorialPalette.forest} />
+                  </View>
+                  <Text style={[styles.moduleTag, styles.moduleTagForest]}>
+                    CODELAB 01–02
+                  </Text>
+                </View>
+
+                <Text style={styles.moduleTitle}>Local Notification</Text>
+                <Text style={styles.moduleDescription}>
+                  Kirim dan jadwalkan notifikasi lokal.
+                </Text>
+
+                <View style={styles.moduleFooter}>
+                  <Text style={[styles.moduleAction, styles.moduleActionForest]}>
+                    Buka modul
+                  </Text>
+                  <Feather
+                    name="arrow-right"
+                    size={16}
+                    color={EditorialPalette.forest}
+                  />
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.moduleItem}
+                activeOpacity={0.78}
+                onPress={() => router.push('/push')}
+              >
+                <View style={styles.moduleTopRow}>
+                  <View style={[styles.iconBadge, styles.iconBadgeTerracotta]}>
+                    <Feather
+                      name="radio"
+                      size={18}
+                      color={EditorialPalette.terracotta}
+                    />
+                  </View>
+                  <Text style={[styles.moduleTag, styles.moduleTagTerracotta]}>
+                    CODELAB 03 · FCM
+                  </Text>
+                </View>
+
+                <Text style={styles.moduleTitle}>Push Notification</Text>
+                <Text style={styles.moduleDescription}>
+                  Registrasi perangkat dan dapatkan Expo Push Token.
+                </Text>
+
+                <View style={styles.moduleFooter}>
+                  <Text
+                    style={[styles.moduleAction, styles.moduleActionTerracotta]}
+                  >
+                    Buka modul
+                  </Text>
+                  <Feather
+                    name="arrow-right"
+                    size={16}
+                    color={EditorialPalette.terracotta}
+                  />
+                </View>
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.overviewSection}>
+              <Text style={styles.overviewHeading}>CAKUPAN PRAKTIKUM</Text>
+
+              <View style={styles.overviewRow}>
+                <Text style={styles.overviewIndex}>01</Text>
+                <Text style={styles.overviewText}>
+                  Notifikasi instan & penjadwalan harian otomatis
+                </Text>
+              </View>
+
+              <View style={styles.overviewRow}>
+                <Text style={styles.overviewIndex}>02</Text>
+                <Text style={styles.overviewText}>
+                  Pengingat misi 30 menit dan pembatalan alarm
+                </Text>
+              </View>
+
+              <View style={[styles.overviewRow, styles.overviewRowLast]}>
+                <Text style={styles.overviewIndex}>03</Text>
+                <Text style={styles.overviewText}>
+                  Registrasi Expo Push Token & navigasi deep link
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.footer}>
+            <Text style={styles.footerText}>Praktikum Pemrograman Mobile</Text>
+            <Text style={styles.footerEdition}>Edisi 2026</Text>
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    backgroundColor: EditorialPalette.ivory,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: 24,
+    paddingTop: 20,
+    paddingBottom: 24,
+  },
+  container: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+    justifyContent: 'space-between',
+  },
+  mainContent: {
+    paddingTop: 12,
+  },
+  headerBlock: {
+    marginBottom: 4,
+  },
+  eyebrowRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 14,
+  },
+  eyebrowDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: EditorialPalette.terracotta,
+  },
+  eyebrowText: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 1.8,
+    color: EditorialPalette.softGray,
   },
   title: {
-    textAlign: 'center',
+    fontFamily: EditorialFonts.serif,
+    fontSize: 34,
+    lineHeight: 42,
+    fontWeight: '700',
+    color: EditorialPalette.charcoal,
+    letterSpacing: -0.4,
+    marginBottom: 10,
   },
-  code: {
-    textTransform: 'uppercase',
+  description: {
+    fontSize: 15,
+    lineHeight: 23,
+    color: EditorialPalette.softGray,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  divider: {
+    height: 1,
+    backgroundColor: EditorialPalette.border,
+    marginVertical: 24,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+  sectionLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 1.6,
+    color: EditorialPalette.softGray,
+  },
+  sectionCount: {
+    fontSize: 11,
+    fontWeight: '600',
+    letterSpacing: 1.2,
+    color: EditorialPalette.softGray,
+  },
+  moduleList: {
+    gap: 14,
+  },
+  moduleItem: {
+    backgroundColor: EditorialPalette.surface,
+    borderWidth: 1,
+    borderColor: EditorialPalette.border,
+    borderRadius: 14,
+    padding: 20,
+  },
+  moduleTopRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  iconBadge: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconBadgeForest: {
+    backgroundColor: EditorialPalette.forestTint,
+  },
+  iconBadgeTerracotta: {
+    backgroundColor: EditorialPalette.terracottaTint,
+  },
+  moduleTag: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 1.2,
+  },
+  moduleTagForest: {
+    color: EditorialPalette.forest,
+  },
+  moduleTagTerracotta: {
+    color: EditorialPalette.terracotta,
+  },
+  moduleTitle: {
+    fontSize: 19,
+    fontWeight: '700',
+    color: EditorialPalette.charcoal,
+    marginBottom: 6,
+  },
+  moduleDescription: {
+    fontSize: 14,
+    lineHeight: 21,
+    color: EditorialPalette.softGray,
+    marginBottom: 18,
+  },
+  moduleFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: EditorialPalette.border,
+  },
+  moduleAction: {
+    fontSize: 13,
+    fontWeight: '600',
+    letterSpacing: 0.2,
+  },
+  moduleActionForest: {
+    color: EditorialPalette.forest,
+  },
+  moduleActionTerracotta: {
+    color: EditorialPalette.terracotta,
+  },
+  overviewSection: {
+    marginTop: 28,
+    paddingTop: 20,
+    borderTopWidth: 1,
+    borderTopColor: EditorialPalette.border,
+  },
+  overviewHeading: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 1.6,
+    color: EditorialPalette.softGray,
+    marginBottom: 12,
+  },
+  overviewRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 14,
+    paddingVertical: 9,
+    borderBottomWidth: 1,
+    borderBottomColor: EditorialPalette.border,
+  },
+  overviewRowLast: {
+    borderBottomWidth: 0,
+  },
+  overviewIndex: {
+    fontFamily: EditorialFonts.mono,
+    fontSize: 12,
+    fontWeight: '700',
+    color: EditorialPalette.forest,
+  },
+  overviewText: {
+    flex: 1,
+    fontSize: 13,
+    lineHeight: 19,
+    color: EditorialPalette.charcoal,
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 28,
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: EditorialPalette.border,
+  },
+  footerText: {
+    fontSize: 12,
+    color: EditorialPalette.softGray,
+  },
+  footerEdition: {
+    fontFamily: EditorialFonts.mono,
+    fontSize: 11,
+    color: EditorialPalette.softGray,
   },
 });

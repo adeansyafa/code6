@@ -8,9 +8,12 @@
     "scheme": "modul1",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.adeannur.modul1",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.adeannur.modul1",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -20,7 +23,7 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -32,11 +35,24 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-secure-store",
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "ae3165de-3304-402b-b6bd-53be2c44c112"
+      }
+    },
+    "owner": "adeannur"
   }
 }
